@@ -61,6 +61,10 @@ button{cursor:pointer}
 .btn2{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px;font-weight:700}
 .btn2 svg{width:20px;height:20px}
 .btn2.on{border-color:var(--veg);color:var(--veg)}
+.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff;text-decoration:none;margin-top:10px}
+.wa:active{filter:brightness(.92)}
+.sharemore{display:block;margin:2px auto 0}
+#shareNote:empty{display:none}
 </style>
 </head>
 <body>
@@ -210,6 +214,9 @@ document.getElementById('gateForm').addEventListener('submit', async e => {
    <ul class="facts" id="rFacts"></ul>
    <button class="cookbtn" id="cookBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Start cooking — one step at a time</button>
    <button class="btn2" id="shopAdd"></button>
+   <a class="btn2 wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></svg>Share recipe on WhatsApp</a>
+   <button class="link sharemore" id="shareMore">Other ways to share</button>
+   <p class="shopnote" id="shareNote" role="status" style="text-align:center"></p>
   </div>
   <div class="seg" role="tablist">
    <button role="tab" id="tabI" aria-selected="true"></button>
@@ -485,7 +492,7 @@ function openRecipe(r){
   $('rSteps').innerHTML = stepsHTML(r);
   $('shopAdd').classList.toggle('hide', !r.i.length);
   showTab(r.i.length ? 'i' : 'm');
-  setFav(); paintShopAdd(); paintHero();
+  setFav(); paintShopAdd(); paintHero(); paintShare();
   document.title = r.t + ' · Chef Prasad Playbook';
   show('recipe');
   if (wakeWanted) requestWake();
@@ -580,6 +587,35 @@ $('shopSend').onclick = async () => {
   try { if (navigator.share) { await navigator.share({title: 'Shopping list', text}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); $('shopNote').textContent = 'Copied — paste it into WhatsApp or Messages.'; }
   catch(e){ $('shopNote').textContent = 'Could not open sharing here. Press and hold the list to copy it.'; }
+};
+
+/* ---------- share a recipe ---------- */
+const APP_URL = 'https://rsprasad20.github.io/chef-prasad-playbook/';
+function recipeText(r){
+  const L = [`*${r.t}*`];
+  if (r.d) L.push(`_${r.d}_`);
+  const facts = [r.s && `Serves ${r.s}`, r.p && `Prep ${r.p}`, r.k && `Cook ${r.k}`].filter(Boolean).join(' · ');
+  if (facts) L.push(facts);
+  if (r.w) L.push(`From ${r.w}`);
+  if (r.i.length) { L.push('', '*Ingredients*'); r.i.forEach(x => L.push('• ' + x.replace(/^\*/, ''))); }
+  let n = 0;
+  L.push('', '*Method*');
+  r.m.forEach(x => { if (x.startsWith('#')) { n = 0; L.push('', '*' + x.slice(1) + '*'); } else L.push(`${++n}. ${x}`); });
+  L.push('', "From Chef Prasad's Playbook 👨‍🍳");
+  if (APP_URL) L.push(`Open it in the app: ${APP_URL}#${r.id}`);
+  return L.join('\n');
+}
+function paintShare(){
+  if (!cur) return;
+  $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(recipeText(cur));
+  $('shareNote').textContent = '';
+}
+$('shareMore').onclick = async () => {
+  if (!cur) return;
+  const text = recipeText(cur);
+  try { if (navigator.share) { await navigator.share({title: cur.t, text}); return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); $('shareNote').textContent = 'Recipe copied — paste it into any chat or email.'; }
+  catch(e){ $('shareNote').textContent = 'Sharing is not available here — use the WhatsApp button above.'; }
 };
 
 /* ---------- keep screen on ---------- */
@@ -704,9 +740,9 @@ try {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && PHOTO) {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(reg => {
       // once the app is installed, quietly fetch every card photo so the whole book works offline
-      if (store.get('warmed', '') === 'becb8740e4') return;
+      if (store.get('warmed', '') === '045ca1e183') return;
       const urls = R.filter(r => r.ph).map(photo);
-      const go = () => reg.active && reg.active.postMessage({warm: urls, version: 'becb8740e4'});
+      const go = () => reg.active && reg.active.postMessage({warm: urls, version: '045ca1e183'});
       ('requestIdleCallback' in window) ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 3000);
       navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.warmed) store.set('warmed', e.data.warmed); });
     }).catch(() => {});
