@@ -1,7 +1,7 @@
 /* Chef Prasad Playbook — keeps the app working with no internet.
    The app page is fetched fresh when online (so updates arrive) and served from
    the phone when offline; photos, icons and fonts are kept once seen. */
-const VERSION = '9867ac445c';
+const VERSION = '424ce7621c';
 const CACHE = 'cpp-' + VERSION;
 const PIX = 'cpp-photos';   // photos stay on the phone between versions; a changed photo has a new ?code, so only that one is fetched
 const isPix = u => /\/(photos|thumbs|cooks)\//.test(u);
