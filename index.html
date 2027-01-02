@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Chef Prasad Playbook">
+<meta name="apple-mobile-web-app-title" content="Cook">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1467,7 +1467,7 @@ route();
 back = true;
 
 /* ---------- updates: look for a newer version whenever the app is opened or returned to ---------- */
-const MINE = '8f21beca0b';
+const MINE = '9867ac445c';
 let lastLook = 0;
 const busy = () => !!cur || timers.length || !$('cook').classList.contains('hide') || $('q').value || $('bq').value || !$('sheet').classList.contains('hide');
 async function lookForUpdate(){
@@ -1493,9 +1493,9 @@ try {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && PHOTO) {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(reg => {
       // once the app is installed, quietly fetch every card photo so the whole book works offline
-      if (store.get('warmed', '') === '8f21beca0b') return;
+      if (store.get('warmed', '') === '9867ac445c') return;
       const urls = R.filter(r => r.ph).map(photo);
-      const go = () => reg.active && reg.active.postMessage({warm: urls, version: '8f21beca0b'});
+      const go = () => reg.active && reg.active.postMessage({warm: urls, version: '9867ac445c'});
       ('requestIdleCallback' in window) ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 3000);
       navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.warmed) store.set('warmed', e.data.warmed); });
     }).catch(() => {});
