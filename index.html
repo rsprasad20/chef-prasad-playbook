@@ -31,8 +31,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px * var(--fs))/1.55 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;
- padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px * var(--fs))/1.55 Lato,"Helvetica Neue",Arial,sans-serif;
+ position:fixed;inset:0;overflow:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#view{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
 h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;margin:0;text-wrap:balance;line-height:1.12}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -129,12 +130,12 @@ $g('gateForm').addEventListener('submit', async e => {
 
 <!-- ============ HOME ============ -->
 <style>
-body.tabs{padding-bottom:calc(env(safe-area-inset-bottom) + 66px)}
+body.tabs #view{padding-bottom:10px}
 .top{display:flex;align-items:center;gap:10px;padding:16px 0 12px}
 .top img{width:46px;height:46px;border-radius:11px;flex:none}
 .top h1{font-size:calc(21px * var(--fs));color:var(--navy)}
 .top p{margin:1px 0 0;color:var(--mute);font-family:Lora,Georgia,serif;font-style:italic;font-size:calc(14.5px * var(--fs))}
-.find{position:sticky;top:env(safe-area-inset-top);z-index:6;background:var(--bg);margin:0 -18px;padding:6px 18px 10px}
+.find{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -18px;padding:6px 18px 10px}
 .find label{position:absolute;left:-9999px}
 .find svg{position:absolute;left:33px;top:20px;width:21px;height:21px;color:var(--mute);pointer-events:none}
 .search{width:100%;min-height:50px;font-size:calc(17px * var(--fs));border:1.5px solid var(--line);background:var(--panel);border-radius:25px;padding:0 18px 0 46px;appearance:none;-webkit-appearance:none}
@@ -206,7 +207,7 @@ body.tabs{padding-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 #browse .who h2{margin-top:12px}
 .who .lead{font-family:Lora,Georgia,serif;font-style:italic;max-width:30em;margin-inline:auto}
 /* tab bar */
-#tabbar{position:fixed;inset:auto 0 0;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabbar{position:relative;flex:none;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;color:var(--mute);text-decoration:none;font-size:calc(12.5px * var(--fs));font-weight:700}
 #tabbar svg{width:24px;height:24px}
 #tabbar a[aria-current]{color:var(--navy)}
@@ -215,6 +216,8 @@ body.tabs{padding-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:25;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:#1b2945;color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 #toast button{margin-left:auto;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--gold);color:#1b2945;font-weight:700}
 </style>
+<!-- Only #view scrolls. The tab bar sits below it, outside, so it cannot move with the page (iPhones lose a position:fixed bar on long pages). -->
+<div id="view">
 <main id="home" class="wrap">
  <header class="top"><img src="icon-192.png" alt="" width="46" height="46"><div style="flex:1"><h1>Chef Prasad's Playbook</h1><p>Recipes from Jayanthi's Kitchen</p></div><button class="ib aa" data-look aria-label="Text size and screen">Aa</button></header>
  <div class="find"><label for="q">Search all recipes</label>
@@ -312,7 +315,7 @@ textarea.txt{min-height:110px;resize:vertical}
 .ticks button{min-height:46px;padding:0 15px;border:1.5px solid var(--line);border-radius:23px;background:var(--bg);color:inherit;font-weight:700;font-size:calc(16px * var(--fs))}
 .ticks button[aria-pressed=true]{background:var(--veg);border-color:var(--veg);color:var(--bg)}
 .ticks button[aria-pressed=true]::before{content:"\2713\00a0"}
-.lar .foot{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 61px);margin:22px -18px 0;padding:12px 18px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px}
+.lar .foot{position:sticky;bottom:-10px;margin:22px -18px 0;padding:12px 18px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px}
 .lar .foot .navybtn{text-decoration:none}
 .lar .foot .link{padding:0 8px}
 .need{display:block;margin-top:4px;font-size:calc(14.5px * var(--fs));font-weight:700;color:var(--non)}
@@ -328,21 +331,11 @@ textarea.txt{min-height:110px;resize:vertical}
  <div class="bar"><div class="wrap"><button class="ib back" id="pageBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button></div></div>
  <div class="wrap" id="pageB"></div>
 </section>
-<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh-in"><div class="sh-top"><h2 id="shT"></h2><button class="link" id="shX">Done</button></div><div id="shB"></div></div></div>
-
-<nav id="tabbar" aria-label="Main">
- <a href="#" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
- <a href="#all" data-tab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 4 5v13.500c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>Recipes</a>
- <a href="#menu" data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10.500h16M8.5 3v4M15.5 3v4"/></svg>Menu</a>
- <a href="#favourites" data-tab="favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.500l2.6 5.3 5.9.9-4.3 4.1 1 5.800L12 16.900l-5.2 2.7 1-5.800L3.5 9.700l5.9-.9z"/></svg>Favourites</a>
- <a href="#shopping-list" data-tab="shopping-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.4 11.200a2 2 0 0 1-2 1.800H8.400a2 2 0 0 1-2-1.800z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shopping<b id="basketN" class="hide">0</b></a>
-</nav>
-<div id="toast" class="hide" role="status"><span id="toastT"></span><button id="toastB">Update now</button></div>
 
 <!-- ============ RECIPE ============ -->
 <style>
 #recipe{padding-bottom:110px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);margin-top:calc(-1 * env(safe-area-inset-top))}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);}
 .bar .wrap{display:flex;align-items:center;gap:4px;min-height:56px}
 .back svg{width:22px;height:22px}
 .sp{flex:1}
@@ -360,7 +353,7 @@ textarea.txt{min-height:110px;resize:vertical}
 .facts b{font-size:calc(16px * var(--fs))}
 .cookbtn{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;min-height:54px;margin:12px 0 8px;border:0;border-radius:14px;background:var(--navy);color:var(--onnavy);font-size:calc(18px * var(--fs));font-weight:700}
 .cookbtn svg{width:22px;height:22px}
-.seg{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg{position:sticky;top:56px;z-index:4;background:var(--bg);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seg button{min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-weight:700;font-size:calc(16px * var(--fs))}
 .seg button[aria-selected=true]{background:var(--panel);border-color:var(--ink)}
 .pane{font-size:calc(18px * var(--fs));line-height:1.6}
@@ -441,6 +434,17 @@ textarea.txt{min-height:110px;resize:vertical}
   <div id="shopBody"></div>
  </div>
 </section>
+</div>
+<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh-in"><div class="sh-top"><h2 id="shT"></h2><button class="link" id="shX">Done</button></div><div id="shB"></div></div></div>
+
+<nav id="tabbar" aria-label="Main">
+ <a href="#" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a href="#all" data-tab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 4 5v13.500c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V20"/></svg>Recipes</a>
+ <a href="#menu" data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10.500h16M8.5 3v4M15.5 3v4"/></svg>Menu</a>
+ <a href="#favourites" data-tab="favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.500l2.6 5.3 5.9.9-4.3 4.1 1 5.800L12 16.900l-5.2 2.7 1-5.800L3.5 9.700l5.9-.9z"/></svg>Favourites</a>
+ <a href="#shopping-list" data-tab="shopping-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.4 11.200a2 2 0 0 1-2 1.800H8.400a2 2 0 0 1-2-1.800z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shopping<b id="basketN" class="hide">0</b></a>
+</nav>
+<div id="toast" class="hide" role="status"><span id="toastT"></span><button id="toastB">Update now</button></div>
 
 <!-- ============ COOK MODE ============ -->
 <style>
@@ -555,6 +559,7 @@ const R = JSON.parse(document.getElementById('data').textContent);
 const PHOTO = './';   /* folder holding photos/ and thumbs/; empty string = no photos */
 const byId = Object.fromEntries(R.map(r => [r.id, r]));
 const $ = id => document.getElementById(id);
+const VIEW = $('view');                        /* the part of the screen that scrolls */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
   get(k, d){ try { const v = localStorage.getItem('cpk.' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
@@ -752,7 +757,7 @@ function paintSearch(){
 }
 const foundTxt = (rows, q) => `${plural(rows.length)} for “${esc(q)}”${rows.note ? `<span class="also">${esc(rows.note)}</span>` : ''}`;
 const NOTHING = '<li class="empty">Nothing in the book matches. Try one word, such as “prawn” or “dal”.</li>';
-$('q').addEventListener('input', () => { paintSearch(); window.scrollTo(0, 0); });
+$('q').addEventListener('input', () => { paintSearch(); VIEW.scrollTo(0, 0); });
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 
 /* home page */
@@ -786,7 +791,7 @@ function paintLarder(){
     const k = b.dataset.k; inHouse.has(k) ? inHouse.delete(k) : inHouse.add(k); store.set('larder', [...inHouse]);
     b.setAttribute('aria-pressed', inHouse.has(k)); go();
   });
-  $('tnClear').onclick = () => { inHouse = new Set(BASIC); store.set('larder', [...inHouse]); paintLarder(); window.scrollTo(0, 0); };
+  $('tnClear').onclick = () => { inHouse = new Set(BASIC); store.set('larder', [...inHouse]); paintLarder(); VIEW.scrollTo(0, 0); };
 }
 function paintTonight(){
   const t = tonight(), row = x => rowHTML(x.r).replace('</small></span>', `</small>${x.miss.length ? `<span class="need">Need ${esc(x.miss.map(needName).join(' and '))}</span>` : ''}</span>`);
@@ -855,8 +860,8 @@ function paintWho(rows){
   return Object.keys(tally).length;
 }
 function paintChips(){ $('bChips').innerHTML = [['', 'All'], ...CHAPTERS].map(([c, l]) => `<button data-c="${esc(c)}" aria-pressed="${chap === c}">${esc(l)}</button>`).join(''); }
-$('bChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; chap = b.dataset.c; document.querySelectorAll('#bChips button').forEach(x => x.setAttribute('aria-pressed', x === b)); b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); paintList(); window.scrollTo(0, 0); });
-$('bq').addEventListener('input', () => { if (chap) { chap = ''; paintChips(); } $('who').value = whoPick = ''; paintList(); window.scrollTo(0, 0); });
+$('bChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; chap = b.dataset.c; document.querySelectorAll('#bChips button').forEach(x => x.setAttribute('aria-pressed', x === b)); b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); paintList(); VIEW.scrollTo(0, 0); });
+$('bq').addEventListener('input', () => { if (chap) { chap = ''; paintChips(); } $('who').value = whoPick = ''; paintList(); VIEW.scrollTo(0, 0); });
 $('bq').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 function paintList(){
   const all = !$('bFind').classList.contains('hide'), q = all ? $('bq').value.trim() : '', hit = q ? search(q) : null;
@@ -1020,7 +1025,7 @@ async function openTale(){
     const raw = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
     const k = await crypto.subtle.importKey('raw', raw(key), 'AES-GCM', false, ['decrypt']);
     tale = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: raw(X.sealed.iv)}, k, raw(X.sealed.ct))));
-    if (here === 'home') { if (location.hash === '#my-story') route(); else if (!$('q').value) { const y = window.scrollY; paintHome(); window.scrollTo(0, y); } }
+    if (here === 'home') { if (location.hash === '#my-story') route(); else if (!$('q').value) { const y = VIEW.scrollTop; paintHome(); VIEW.scrollTo(0, y); } }
   } catch(e){}
 }
 window.addEventListener('cpk-open', openTale);
@@ -1129,7 +1134,7 @@ function show(view, key){
   if (view !== 'recipe') { cur = null; closeCook(); }
   paintBasket();
   if (view === 'home') { document.title = 'Chef Prasad Playbook'; paintHome(); }
-  const y = back ? spot[key] || 0 : 0; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y));
+  const y = back ? spot[key] || 0 : 0; VIEW.scrollTo(0, y); requestAnimationFrame(() => VIEW.scrollTo(0, y));
 }
 $('tabI').onclick = () => showTab('i');
 $('tabM').onclick = () => showTab('m');
@@ -1452,9 +1457,9 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   back = false;
   if (a.getAttribute('href') === '#') { e.preventDefault(); $('q').value = ''; if (location.hash) { history.pushState(null, '', location.pathname); } route(); }
-  else if (a.getAttribute('href') === location.hash) { if (here === 'all') openList('all'); window.scrollTo(0, 0); back = true; }
+  else if (a.getAttribute('href') === location.hash) { if (here === 'all') openList('all'); VIEW.scrollTo(0, 0); back = true; }
 });
-window.addEventListener('scroll', () => { spot[here] = window.scrollY; }, {passive: true});
+VIEW.addEventListener('scroll', () => { spot[here] = VIEW.scrollTop; }, {passive: true});
 window.addEventListener('hashchange', route);
 window.addEventListener('popstate', () => { if (!location.hash && here !== 'home') route(); });
 paintBasket();
@@ -1462,7 +1467,7 @@ route();
 back = true;
 
 /* ---------- updates: look for a newer version whenever the app is opened or returned to ---------- */
-const MINE = '529708646c';
+const MINE = '8f21beca0b';
 let lastLook = 0;
 const busy = () => !!cur || timers.length || !$('cook').classList.contains('hide') || $('q').value || $('bq').value || !$('sheet').classList.contains('hide');
 async function lookForUpdate(){
@@ -1488,9 +1493,9 @@ try {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && PHOTO) {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(reg => {
       // once the app is installed, quietly fetch every card photo so the whole book works offline
-      if (store.get('warmed', '') === '529708646c') return;
+      if (store.get('warmed', '') === '8f21beca0b') return;
       const urls = R.filter(r => r.ph).map(photo);
-      const go = () => reg.active && reg.active.postMessage({warm: urls, version: '529708646c'});
+      const go = () => reg.active && reg.active.postMessage({warm: urls, version: '8f21beca0b'});
       ('requestIdleCallback' in window) ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 3000);
       navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.warmed) store.set('warmed', e.data.warmed); });
     }).catch(() => {});
